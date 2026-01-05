@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Katalog UMKM</title>
+
+  <!-- CSS KHUSUS KATALOG (TIDAK MENGGANGGU LOGIN) -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 10px;
+      background: #f5f5f5;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .produk-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin: 6px 0 4px;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #555;
+      margin: 3px 0;
+    }
+
+    .harga {
+      font-size: 13px;
+      font-weight: bold;
+      color: #e74c3c;
+    }
+
+    .wa-btn {
+      display: inline-block;
+      margin-top: 6px;
+      background: #25D366;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Produk UMKM</h2>
+
+<div class="produk-container" id="list"></div>
+
+<script>
+  const produk = [
+    { nama:"Produk 1", harga:"Rp 200.000", komposisi:"Bahan lembuat,dan terbuat dari kain katun", gambar:"download1.jpg" },
+    { nama:"Produk 2", harga:"Rp 250.000", komposisi:"Bahan lembuat dan terbuat dari kain denim", gambar:"download.jpg" },
+    { nama:"Produk 3", harga:"Rp 300.000", komposisi:"Bahan E", gambar:"images.jpg" },
+    { nama:"Produk 4", harga:"Rp 202.000", komposisi:"Bahan F", gambar:"download(1).jpg" },
+    { nama:"Produk 5", harga:"Rp 180.000", komposisi:"Bahan G", gambar:"download(2).jpg" },
+    { nama:"Produk 6", harga:"Rp 276.000", komposisi:"Bahan H", gambar:"download(3).jpg" },
+    { nama:"Produk 7", harga:"Rp 212.000", komposisi:"Bahan I", gambar:"download(4).jpg" },
+    { nama:"Produk 8", harga:"Rp 196.000", komposisi:"Bahan J", gambar:"download(5).jpg" },
+    { nama:"Produk 9", harga:"Rp 240.000", komposisi:"Bahan K", gambar:"https://via.placeholder.com/200" },
+    { nama:"Produk 10", harga:"Rp 288.000", komposisi:"Bahan L", gambar:"https://via.placeholder.com/200" }
+  ];
+
+  const list = document.getElementById("list");
+
+  produk.forEach(p => {
+    list.innerHTML += `
+      <div class="card">
+        <img src="${p.gambar}">
+        <h3>${p.nama}</h3>
+        <p>${p.komposisi}</p>
+        <p class="harga">${p.harga}</p>
+        <a class="wa-btn"
+           href="https://wa.me/6282220856190?text=Saya tertarik ${p.nama}"
+           target="_blank">WhatsApp</a>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>

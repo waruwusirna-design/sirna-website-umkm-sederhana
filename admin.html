@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+</head>
+<body>
+
+<h2>Dashboard Admin</h2>
+<div id="admin"></div>
+
+<script>
+if(localStorage.getItem("login")!=="true"){
+  location.href="login.html";
+}
+
+let data = JSON.parse(localStorage.getItem("produk"));
+let html="";
+data.forEach(p=>{
+  html+=`
+  <p>${p.nama} - Rp${p.harga}
+  <button onclick="hapus(${p.id})">Hapus</button></p>`;
+});
+document.getElementById("admin").innerHTML=html;
+
+function hapus(id){
+  data = data.filter(p=>p.id!==id);
+  localStorage.setItem("produk",JSON.stringify(data));
+  location.reload();
+}
+</script>
+
+</body>
+</html>
